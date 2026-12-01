@@ -1,0 +1,36 @@
+name: Production check
+
+# The scenario against every deployed app, every morning after the sample data's nightly load.
+# A failure notifies through the repository's own workflow notifications.
+
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: nextjs, url: NEXTJS_URL }
+          - { app: sveltekit, url: SVELTEKIT_URL }
+          - { app: django, url: DJANGO_URL }
+          - { app: rails, url: RAILS_URL }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: ./.github/actions/e2e
+        with:
+          base-url: ${{ vars[matrix.url] }}
+          token-ttl: ${{ vars.TOKEN_TTL }}

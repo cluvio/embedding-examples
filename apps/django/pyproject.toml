@@ -1,0 +1,26 @@
+[project]
+name = "partner-hub-django"
+version = "0.1.0"
+description = "The Kettle & Beancounter Partner Hub: a Cluvio dashboard embedded in Django"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.3",
+    "gunicorn>=27.0.1",
+    "pyjwt>=2.15.1",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.5",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF"]
+# The formatter wraps the code; what it cannot wrap (an SVG path) is better left whole.
+ignore = ["E501"]

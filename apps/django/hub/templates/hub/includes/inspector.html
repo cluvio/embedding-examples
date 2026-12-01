@@ -1,0 +1,60 @@
+{% load i18n hub %}
+<details class="card inspector" open>
+  <summary>
+    <div>
+      <h2><span class="live-dot" aria-hidden="true"></span>{% translate "Under the hood" %}</h2>
+      <p>{% translate "How this page and its server embed the dashboard." %}</p>
+    </div>
+    {% icon "chevronDown" class="chevron" %}
+  </summary>
+
+  <div class="tabs" role="tablist" aria-label="{% translate "Under the hood" %}">
+    <button type="button" role="tab" id="inspector-token-tab" aria-controls="inspector-token" aria-selected="true" tabindex="0">{% translate "Token" %}</button>
+    <button type="button" role="tab" id="inspector-code-tab" aria-controls="inspector-code" aria-selected="false" tabindex="-1">{% translate "Code" %}</button>
+    <button type="button" role="tab" id="inspector-events-tab" aria-controls="inspector-events" aria-selected="false" tabindex="-1">{% translate "Events" %}<span class="tab-count">0</span></button>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-token" aria-labelledby="inspector-token-tab">
+    <p class="empty">…</p>
+    <template id="token-details">
+      <div class="renewal">
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="42" pathLength="100"/><circle class="ring-value" cx="50" cy="50" r="42" pathLength="100"/></svg>
+          <div class="ring-text" role="timer" aria-label="{% translate "Renews in" %}"><strong></strong><small>{% translate "Renews in" %}</small></div>
+        </div>
+        <dl class="stats">
+          <div><dt>{% translate "Expires" %}</dt><dd data-field="expires"></dd></div>
+          <div><dt>{% translate "Renewals" %}</dt><dd data-testid="renewals"></dd></div>
+          <div><dt>{% translate "Lifetime" %}</dt><dd data-field="lifetime"></dd></div>
+        </dl>
+        <button type="button" class="button button-small renew-button">{% icon "refresh" %}{% translate "Renew now" %}</button>
+      </div>
+      <p class="explain">{% translate "Signed by this app's server for the partner in your session. The secret never reaches the browser." %}</p>
+      <div>
+        <h3 class="section-title">{% translate "Signed payload" %} <small>HS256</small></h3>
+        <div class="code-block"><pre class="json" data-testid="token-payload"></pre></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-code" aria-labelledby="inspector-code-tab" hidden>
+    <div>
+      <h3 class="section-title">{% translate "Server: signing the token" %}</h3>
+      <p class="explain">{% translate "Read from this app's own source, so it cannot drift." %}</p>
+    </div>
+    {% include "hub/includes/code_block.html" with source=server_source language="py" %}
+    <div>
+      <h3 class="section-title">{% translate "Browser: @cluvio/embed" %}</h3>
+      <p class="explain">{% translate "The library creates the iframe, renews the token and relays the messages." %}</p>
+    </div>
+    {% include "hub/includes/code_block.html" with source=browser_source language="js" %}
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-events" aria-labelledby="inspector-events-tab" hidden>
+    <div class="events-head">
+      <h3 class="section-title">{% translate "Events" %}</h3>
+      <button type="button" class="button button-small button-ghost" disabled>{% translate "Clear" %}</button>
+    </div>
+    <p class="empty">{% translate "Nothing yet. Change a control, or wait for a renewal." %}</p>
+  </div>
+</details>

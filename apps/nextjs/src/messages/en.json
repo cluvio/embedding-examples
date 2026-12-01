@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Partner Hub · Kettle & Beancounter",
+    "description": "Wholesale partners' spend, orders and invoices, embedded from Cluvio."
+  },
+  "brand": {
+    "name": "Kettle & Beancounter",
+    "product": "Partner Hub"
+  },
+  "signin": {
+    "eyebrow": "For wholesale partners",
+    "title": "Your account, freshly roasted every morning.",
+    "lede": "Spend, orders and invoices for every café, office and grocer we roast for, straight from the roastery's books.",
+    "demo": "A demo of Cluvio embedded analytics, built with {framework}.",
+    "choose": "Sign in as a partner",
+    "hint": "No password, this is a demo. The partner you choose is kept in a server-side session, and the server decides from it which rows the dashboard shows.",
+    "current": "Signed in",
+    "stats": {
+      "partners": "partners",
+      "countries": "countries",
+      "languages": "languages"
+    }
+  },
+  "kind": {
+    "cafe": "Café",
+    "office": "Office",
+    "grocer": "Grocer",
+    "chain": "Head office"
+  },
+  "partner": {
+    "since": "Partner since {date}"
+  },
+  "portal": {
+    "greeting": "Welcome back, {name}",
+    "lede": "What you spent, what you ordered and what is still open, updated every morning."
+  },
+  "controls": {
+    "timerange": "Time range",
+    "aggregation": "Group by",
+    "range": {
+      "previous_4_weeks": "4 weeks",
+      "previous_12_weeks": "12 weeks",
+      "previous_6_months": "6 months",
+      "previous_12_months": "12 months",
+      "custom": "Custom"
+    },
+    "by": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    }
+  },
+  "notice": {
+    "invoicedCentrally": "{name} is invoiced through its head office, so the signed token hides the invoice reports.",
+    "headOffice": "{name} sees every {chain} location: the signed token fixes the chain, not one partner."
+  },
+  "dashboards": {
+    "label": "Dashboards",
+    "overview": "Overview",
+    "deliveries": "Deliveries",
+    "product": "Product"
+  },
+  "embed": {
+    "title": "Partner portal dashboard",
+    "loading": "Loading your dashboard…",
+    "error": "The dashboard could not be loaded.",
+    "retry": "Try again"
+  },
+  "inspector": {
+    "title": "Under the hood",
+    "lede": "How this page and its server embed the dashboard.",
+    "show": "Show what happens under the hood",
+    "tabs": {
+      "token": "Token",
+      "code": "Code",
+      "events": "Events"
+    }
+  },
+  "token": {
+    "renewsIn": "Renews in",
+    "expires": "Expires",
+    "renewals": "Renewals",
+    "lifetime": "Lifetime",
+    "payload": "Signed payload",
+    "renewNow": "Renew now",
+    "explain": "Signed by this app's server for the partner in your session. The secret never reaches the browser.",
+    "minutes": "{n} min"
+  },
+  "code": {
+    "server": "Server: signing the token",
+    "serverHint": "Read from this app's own source, so it cannot drift.",
+    "browser": "Browser: @cluvio/embed",
+    "browserHint": "The library creates the iframe, renews the token and relays the messages."
+  },
+  "events": {
+    "empty": "Nothing yet. Change a control, or wait for a renewal.",
+    "in": "from embed",
+    "out": "to embed",
+    "token": "token",
+    "clear": "Clear"
+  },
+  "nav": {
+    "switchPartner": "Switch partner",
+    "language": "Language",
+    "theme": "Dark mode",
+    "signOut": "Sign out",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "builtWith": "Built with {framework} and @cluvio/embed.",
+    "source": "Source code",
+    "otherStacks": "Also in",
+    "poweredBy": "Analytics embedded from Cluvio"
+  }
+}

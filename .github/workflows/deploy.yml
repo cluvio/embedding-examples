@@ -1,0 +1,35 @@
+name: Deploy
+
+# Deploys all four apps, each to its own host and pinned to its region, when a push to main changes
+# any app or what they are built from (the paths below; one app's change deploys the other three
+# too), then runs the e2e suite against each deployed app. The Cluvio values stay as the
+# hosts have them: `demo-rebuilt.yml` is what changes those.
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/**', 'package-lock.json', 'shared/**', 'e2e/**', '.github/workflows/deploy*.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: nextjs, host: vercel }
+          - { app: sveltekit, host: vercel }
+          - { app: django, host: fly }
+          - { app: rails, host: fly }
+    uses: ./.github/workflows/deploy-app.yml
+    with:
+      app: ${{ matrix.app }}
+      host: ${{ matrix.host }}
+    secrets: inherit

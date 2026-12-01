@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embedding examples · Cluvio</title>
+    <meta
+      name="description"
+      content="One Partner Hub embedding a Cluvio dashboard, built four times: Next.js, SvelteKit, Django and Rails."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap"
+    />
+    <link rel="stylesheet" href="hub.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="currentColor" />
+            <g transform="rotate(-32 16 16.5)">
+              <ellipse cx="16" cy="16.5" rx="7.4" ry="10.2" fill="#f2dcc2" />
+              <path d="M16 6.8c-2.7 3.2-2.7 6.4 0 9.7s2.7 6.5 0 9.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </g>
+          </svg>
+          <span class="brand-name">Kettle &amp; Beancounter</span>
+          <span class="brand-product">Embedding examples</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="button button-ghost" data-repository href="https://github.com/cluvio/embedding-examples">Source on GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section class="intro">
+        <span class="eyebrow">Cluvio embedded analytics</span>
+        <h1>One Partner Hub, built four times.</h1>
+        <p>
+          Kettle &amp; Beancounter, a fictional coffee roaster, gives its wholesale partners a portal with a Cluvio
+          dashboard in it. Each partner sees their own spend, orders and invoices, and nobody else’s. The same app, in
+          the stacks our customers build with: pick yours, sign in as a partner, and read the code beside the
+          dashboard.
+        </p>
+      </section>
+
+      <ul class="stacks" data-stacks>
+        <!-- One card per stack, from stacks.json. -->
+      </ul>
+
+      <section class="halves" aria-labelledby="halves">
+        <h2 id="halves">Embedding is two halves</h2>
+        <div class="halves-grid">
+          <article class="card half">
+            <span class="half-step">Server</span>
+            <h3>Sign a short-lived token</h3>
+            <p>
+              Your server signs a JWT with your organization’s embed secret. The partner comes from your own
+              session and goes into <code>fixed_parameters</code>, so nothing the browser sends can widen what it
+              sees. The secret never leaves the server.
+            </p>
+            <div class="code-block snippet">
+              <div class="code-file"><span>The signed token’s payload</span><span class="code-lang">JSON</span></div>
+<pre><code><span class="t-punctuation">{</span>
+  <span class="t-key">"sharing_token"</span><span class="t-punctuation">:</span> <span class="t-string">"c208eb1e-…"</span><span class="t-punctuation">,</span>
+  <span class="t-key">"fixed_parameters"</span><span class="t-punctuation">: {</span> <span class="t-key">"kettle_partner"</span><span class="t-punctuation">:</span> <span class="t-number">10089</span> <span class="t-punctuation">},</span>
+  <span class="t-key">"keep_open_after_expiration"</span><span class="t-punctuation">:</span> <span class="t-literal">true</span><span class="t-punctuation">,</span>
+  <span class="t-key">"iat"</span><span class="t-punctuation">:</span> <span class="t-number">1794915743</span><span class="t-punctuation">,</span>
+  <span class="t-key">"exp"</span><span class="t-punctuation">:</span> <span class="t-number">1794916043</span>
+<span class="t-punctuation">}</span></code></pre>
+            </div>
+          </article>
+          <article class="card half">
+            <span class="half-step">Browser</span>
+            <h3>Embed it, and keep it signed</h3>
+            <p>
+              <code>@cluvio/embed</code> creates the iframe, asks your server for a new token before the old one
+              expires, sizes the iframe to the dashboard, and turns the <code>postMessage</code> API into typed
+              calls and events.
+            </p>
+            <div class="code-block snippet">
+              <div class="code-file"><span>In the page</span><span class="code-lang">TS</span></div>
+<pre><code><span class="t-keyword">const</span> embed <span class="t-punctuation">=</span> <span class="t-keyword">await</span> CluvioEmbed<span class="t-punctuation">.</span><span class="t-function">mount</span><span class="t-punctuation">({</span>
+  container<span class="t-punctuation">,</span> dashboardId<span class="t-punctuation">,</span> sharingToken<span class="t-punctuation">,</span>
+  <span class="t-function">fetchToken</span><span class="t-punctuation">: () =&gt;</span> <span class="t-function">post</span><span class="t-punctuation">(</span><span class="t-string">'/api/embed-token'</span><span class="t-punctuation">),</span>
+  <span class="t-prop">locale</span><span class="t-punctuation">:</span> <span class="t-string">'pt-PT'</span><span class="t-punctuation">,</span> <span class="t-prop">currency</span><span class="t-punctuation">:</span> <span class="t-string">'EUR'</span><span class="t-punctuation">,</span>
+<span class="t-punctuation">});</span>
+embed<span class="t-punctuation">.</span><span class="t-function">changeParameters</span><span class="t-punctuation">({</span> <span class="t-prop">timerange</span><span class="t-punctuation">:</span> <span class="t-string">'previous_4_weeks'</span> <span class="t-punctuation">});</span></code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>MIT licensed. The data is Kettle &amp; Beancounter’s, generated fresh every night.</p>
+        <a href="https://www.cluvio.com">Analytics embedded from Cluvio</a>
+      </div>
+    </footer>
+
+    <template id="stack-card">
+      <li>
+        <article class="card stack">
+          <div class="stack-head">
+            <h2 data-name></h2>
+            <span class="chip" data-where></span>
+          </div>
+          <p data-summary></p>
+          <div class="stack-links">
+            <a class="button button-primary" data-open>Open the Hub</a>
+            <a class="button" data-source>Read the code</a>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <script type="module">
+      const { repository, stacks } = await (await fetch('stacks.json')).json();
+      const template = document.querySelector('#stack-card');
+      // Local URLs follow the host this page was opened on, so the links work from another machine too.
+      const href = (url) => {
+        const target = new URL(url);
+        if (target.hostname === 'localhost') target.hostname = location.hostname;
+        return target.href;
+      };
+      document.querySelector('[data-repository]').href = repository;
+      document.querySelector('[data-stacks]').append(
+        ...stacks.map((stack) => {
+          const card = template.content.cloneNode(true);
+          card.querySelector('[data-name]').textContent = stack.name;
+          card.querySelector('[data-where]').textContent = `${stack.host} · ${stack.region}`;
+          card.querySelector('[data-summary]').textContent = stack.summary;
+          card.querySelector('[data-open]').href = href(stack.url);
+          card.querySelector('[data-source]').href = `${repository}/tree/main/apps/${stack.id}`;
+          card.querySelector('.stack').dataset.stack = stack.id;
+          return card;
+        }),
+      );
+    </script>
+  </body>
+</html>

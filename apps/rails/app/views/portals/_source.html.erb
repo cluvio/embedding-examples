@@ -1,0 +1,7 @@
+<div class="code-block">
+  <div class="code-file">
+    <span><%= source.file %>:<%= source.first_line %></span>
+    <span class="code-lang"><%= language %></span>
+  </div>
+  <pre class="code" style="--first-line: <%= source.first_line - 1 %>;"><code><%= safe_join(source.code.lines(chomp: true).map { tag.span(it, class: "line") }) %></code></pre>
+</div>

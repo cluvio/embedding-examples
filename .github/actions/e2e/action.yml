@@ -1,0 +1,29 @@
+name: Partner Hub e2e
+description: Runs the e2e suite against one deployed app (after npm ci).
+
+inputs:
+  base-url:
+    description: The app's URL
+    required: true
+  token-ttl:
+    description: The app's CLUVIO_TOKEN_TTL
+    default: '300'
+
+runs:
+  using: composite
+  steps:
+    - run: npx playwright install --with-deps chromium
+      shell: bash
+      working-directory: e2e
+    - run: npx playwright test
+      shell: bash
+      working-directory: e2e
+      env:
+        BASE_URL: ${{ inputs.base-url }}
+        TOKEN_TTL: ${{ inputs.token-ttl || '300' }}
+    - if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: playwright-report-${{ github.job }}-${{ strategy.job-index }}
+        path: e2e/playwright-report
+        retention-days: 14

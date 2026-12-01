@@ -1,0 +1,7 @@
+package-lock.json
+
+# Copies written by tools/sync.ts from shared/
+/static/
+/src/lib/data/
+/src/lib/messages/
+/src/lib/styles/hub.css

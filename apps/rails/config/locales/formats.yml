@@ -1,0 +1,21 @@
+# "Partner since <month year>", in each language's own order. Month names come from rails-i18n.
+en:
+  date:
+    formats:
+      month_and_year: "%B %Y"
+de:
+  date:
+    formats:
+      month_and_year: "%B %Y"
+fr:
+  date:
+    formats:
+      month_and_year: "%B %Y"
+nl:
+  date:
+    formats:
+      month_and_year: "%B %Y"
+pt:
+  date:
+    formats:
+      month_and_year: "%B de %Y"

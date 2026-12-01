@@ -1,0 +1,4 @@
+<div class="code-block">
+  <div class="code-file"><span>{{ source.file }}:{{ source.first_line }}</span><span class="code-lang">{{ language }}</span></div>
+  <pre class="code" style="--first-line: {{ source.first_line|add:-1 }};"><code>{% for line in source.lines %}<span class="line">{{ line }}</span>{% endfor %}</code></pre>
+</div>

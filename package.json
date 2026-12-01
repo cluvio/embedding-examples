@@ -1,0 +1,21 @@
+{
+  "name": "embedding-examples",
+  "private": true,
+  "description": "The Kettle & Beancounter Partner Hub, embedding Cluvio in Next.js, SvelteKit, Django and Rails",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "apps/nextjs",
+    "apps/sveltekit",
+    "e2e"
+  ],
+  "scripts": {
+    "sync": "node tools/sync.ts",
+    "sync:check": "node tools/sync.ts --check",
+    "test": "node --test 'tools/*.test.ts'",
+    "e2e": "npm test -w e2e"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

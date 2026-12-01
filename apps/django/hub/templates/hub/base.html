@@ -1,0 +1,35 @@
+{% load static i18n hub %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% translate "Partner Hub · Kettle & Beancounter" %}</title>
+    <meta name="description" content="{% translate "Wholesale partners' spend, orders and invoices, embedded from Cluvio." %}">
+    {% language_links as languages %}
+    {% for language in languages %}
+      <link rel="alternate" hreflang="{{ language.code }}" href="{{ language.url }}">
+    {% endfor %}
+    <link rel="icon" href="{% static 'hub/favicon.svg' %}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+    <link rel="stylesheet" href="{% static 'hub/hub.css' %}">
+    {# Applies a stored theme before the first paint, so a dark choice never flashes light. #}
+    <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+    {# Bare specifiers for the modules, resolved to their (hashed, in production) static URLs. #}
+    <script type="importmap">{"imports": {"@cluvio/embed": "{% static 'hub/vendor/cluvio-embed.js' %}"}}</script>
+    <script type="module" src="{% static 'hub/menus.js' %}"></script>
+    <script type="module" src="{% static 'hub/theme.js' %}"></script>
+    {% block scripts %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+    {% include "hub/includes/topbar.html" %}
+    {% block main %}{% endblock %}
+    {% footer %}
+  </body>
+</html>

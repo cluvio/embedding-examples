@@ -1,0 +1,86 @@
+name: Demo rebuilt
+
+# Cluvio starts this after it builds a region's demo organization (on creation, and whenever its
+# templates change), whose new Partner portal, Partner deliveries and Partner product the region's
+# apps embed. It stores the new values with those apps' hosts and redeploys them. The embed secret is not among them: a rebuild leaves
+# it as it is, and workflow inputs appear in the run's log.
+#
+# Started by the backend's EmbeddingExamples, as a GitHub App with Actions: write; by hand from
+# the Actions tab with the values from the demo organization's three sharing links.
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: The demo organization's region (eu or us)
+        required: true
+      dashboards_url:
+        description: Where the region serves sharing links
+        required: true
+      dashboard_id:
+        description: The Partner portal dashboard's id
+        required: true
+      sharing_token:
+        description: The Partner Hub sharing link's token
+        required: true
+      reports:
+        description: 'JSON: the Partner portal''s reports, [{ "id": …, "name": … }]'
+        required: true
+      deliveries_dashboard_id:
+        description: The Partner deliveries dashboard's id
+        required: true
+      deliveries_sharing_token:
+        description: The Partner Hub · Deliveries sharing link's token
+        required: true
+      product_dashboard_id:
+        description: The Partner product dashboard's id
+        required: true
+      product_sharing_token:
+        description: The Partner Hub · Product sharing link's token
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: ${{ inputs.region }} values
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.config.outputs.apps }}
+      env: ${{ steps.config.outputs.env }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Inputs reach the script through the environment, never pasted into the command.
+      - id: config
+        run: node tools/demo-config.ts
+        env:
+          REGION: ${{ inputs.region }}
+          DASHBOARDS_URL: ${{ inputs.dashboards_url }}
+          DASHBOARD_ID: ${{ inputs.dashboard_id }}
+          SHARING_TOKEN: ${{ inputs.sharing_token }}
+          REPORTS: ${{ inputs.reports }}
+          DELIVERIES_DASHBOARD_ID: ${{ inputs.deliveries_dashboard_id }}
+          DELIVERIES_SHARING_TOKEN: ${{ inputs.deliveries_sharing_token }}
+          PRODUCT_DASHBOARD_ID: ${{ inputs.product_dashboard_id }}
+          PRODUCT_SHARING_TOKEN: ${{ inputs.product_sharing_token }}
+
+  deploy:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.apps) }}
+    uses: ./.github/workflows/deploy-app.yml
+    with:
+      app: ${{ matrix.app }}
+      host: ${{ matrix.host }}
+      env: ${{ needs.plan.outputs.env }}
+    secrets: inherit

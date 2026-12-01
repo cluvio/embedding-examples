@@ -1,0 +1,14 @@
+node_modules
+
+# Output
+.vercel
+/.svelte-kit
+/build
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Vite
+vite.config.ts.timestamp-*

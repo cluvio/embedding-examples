@@ -1,0 +1,9 @@
+[
+  { "id": 10089, "name": "Lantern Coffee House", "kind": "cafe", "city": "Lisbon", "country": "PT", "locale": "pt", "currency": "EUR", "since": "2021-04-09", "invoicedCentrally": false },
+  { "id": 10258, "name": "Linden Workspace", "kind": "office", "city": "Rotterdam", "country": "NL", "locale": "nl", "currency": "EUR", "since": "2026-07-15", "invoicedCentrally": false },
+  { "id": 10132, "name": "Marigold Grocers", "kind": "grocer", "city": "Hamburg", "country": "DE", "locale": "de", "currency": "EUR", "since": "2022-05-25", "invoicedCentrally": false },
+  { "id": 20400, "name": "Juniper & Rye — Paris 1", "kind": "cafe", "city": "Paris", "country": "FR", "locale": "fr", "currency": "EUR", "since": "2024-10-07", "invoicedCentrally": true },
+  { "id": 20000, "name": "Juniper & Rye — Head office", "kind": "chain", "chain": "Juniper & Rye", "city": "Paris", "country": "FR", "locale": "fr", "currency": "EUR", "since": "2024-10-07", "invoicedCentrally": false },
+  { "id": 10046, "name": "Sparrow Grocers", "kind": "grocer", "city": "London", "country": "GB", "locale": "en", "currency": "GBP", "since": "2020-04-02", "invoicedCentrally": false },
+  { "id": 10205, "name": "Pebble Grocers", "kind": "grocer", "city": "Portland", "country": "US", "locale": "en", "currency": "USD", "since": "2024-10-24", "invoicedCentrally": false }
+]

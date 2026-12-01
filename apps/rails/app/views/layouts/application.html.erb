@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+    <title><%= t("hub.meta.title") %></title>
+    <meta name="description" content="<%= t("hub.meta.description") %>">
+    <%= csrf_meta_tags %>
+    <%= yield :head %>
+    <%# Applies a stored theme before the first paint, so a dark choice never flashes light. %>
+    <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+
+    <% I18n.available_locales.each do |locale| %>
+      <link rel="alternate" hreflang="<%= locale %>" href="<%= sign_in_path(locale:) %>">
+    <% end %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+    <%= stylesheet_link_tag "hub", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main"><%= t("hub.nav.skip") %></a>
+    <%= yield %>
+    <%= render "shared/footer" %>
+  </body>
+</html>

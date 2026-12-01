@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# Starts the development server with the settings in .env (KEY=value lines, see .env.example).
+env_file = File.expand_path("../.env", __dir__)
+File.foreach(env_file) { |line| ENV[$1] ||= $2 if line =~ /\A([A-Z_][A-Z0-9_]*)=(.*)\Z/ } if File.exist?(env_file)
+
+exec "./bin/rails", "server", *ARGV

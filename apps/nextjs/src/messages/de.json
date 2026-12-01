@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Partner Hub · Kettle & Beancounter",
+    "description": "Ausgaben, Bestellungen und Rechnungen der Großhandelspartner, eingebettet aus Cluvio."
+  },
+  "brand": {
+    "name": "Kettle & Beancounter",
+    "product": "Partner Hub"
+  },
+  "signin": {
+    "eyebrow": "Für Großhandelspartner",
+    "title": "Ihr Konto, jeden Morgen frisch geröstet.",
+    "lede": "Ausgaben, Bestellungen und Rechnungen für jedes Café, Büro und jeden Lebensmittelhändler, den wir beliefern, direkt aus den Büchern der Rösterei.",
+    "demo": "Eine Demo von Cluvio Embedded Analytics, gebaut mit {framework}.",
+    "choose": "Als Partner anmelden",
+    "hint": "Kein Passwort, dies ist eine Demo. Der gewählte Partner wird in einer serverseitigen Session gespeichert, und der Server entscheidet daraus, welche Zeilen das Dashboard zeigt.",
+    "current": "Angemeldet",
+    "stats": {
+      "partners": "Partner",
+      "countries": "Länder",
+      "languages": "Sprachen"
+    }
+  },
+  "kind": {
+    "cafe": "Café",
+    "office": "Büro",
+    "grocer": "Lebensmittelhandel",
+    "chain": "Zentrale"
+  },
+  "partner": {
+    "since": "Partner seit {date}"
+  },
+  "portal": {
+    "greeting": "Willkommen zurück, {name}",
+    "lede": "Was Sie ausgegeben und bestellt haben und was noch offen ist, jeden Morgen aktualisiert."
+  },
+  "controls": {
+    "timerange": "Zeitraum",
+    "aggregation": "Gruppieren nach",
+    "range": {
+      "previous_4_weeks": "4 Wochen",
+      "previous_12_weeks": "12 Wochen",
+      "previous_6_months": "6 Monate",
+      "previous_12_months": "12 Monate",
+      "custom": "Benutzerdefiniert"
+    },
+    "by": {
+      "day": "Tag",
+      "week": "Woche",
+      "month": "Monat"
+    }
+  },
+  "notice": {
+    "invoicedCentrally": "{name} wird über die Zentrale abgerechnet, deshalb blendet das signierte Token die Rechnungsberichte aus.",
+    "headOffice": "{name} sieht jeden Standort von {chain}: Das signierte Token legt die Kette fest, nicht einen einzelnen Partner."
+  },
+  "dashboards": {
+    "label": "Dashboards",
+    "overview": "Übersicht",
+    "deliveries": "Lieferungen",
+    "product": "Produkt"
+  },
+  "embed": {
+    "title": "Dashboard Partnerportal",
+    "loading": "Ihr Dashboard wird geladen …",
+    "error": "Das Dashboard konnte nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
+  "inspector": {
+    "title": "Unter der Haube",
+    "lede": "Wie diese Seite und ihr Server das Dashboard einbetten.",
+    "show": "Zeigen, was unter der Haube passiert",
+    "tabs": {
+      "token": "Token",
+      "code": "Code",
+      "events": "Ereignisse"
+    }
+  },
+  "token": {
+    "renewsIn": "Erneuert in",
+    "expires": "Läuft ab",
+    "renewals": "Erneuerungen",
+    "lifetime": "Gültigkeit",
+    "payload": "Signierter Inhalt",
+    "renewNow": "Jetzt erneuern",
+    "explain": "Vom Server dieser App für den Partner Ihrer Session signiert. Das Secret erreicht nie den Browser.",
+    "minutes": "{n} Min."
+  },
+  "code": {
+    "server": "Server: das Token signieren",
+    "serverHint": "Aus dem eigenen Quellcode dieser App gelesen, damit es nicht abweichen kann.",
+    "browser": "Browser: @cluvio/embed",
+    "browserHint": "Die Bibliothek erzeugt das iframe, erneuert das Token und leitet die Nachrichten weiter."
+  },
+  "events": {
+    "empty": "Noch nichts. Ändern Sie eine Einstellung oder warten Sie auf eine Erneuerung.",
+    "in": "vom Embed",
+    "out": "zum Embed",
+    "token": "Token",
+    "clear": "Leeren"
+  },
+  "nav": {
+    "switchPartner": "Partner wechseln",
+    "language": "Sprache",
+    "theme": "Dunkelmodus",
+    "signOut": "Abmelden",
+    "skip": "Zum Inhalt springen"
+  },
+  "footer": {
+    "builtWith": "Gebaut mit {framework} und @cluvio/embed.",
+    "source": "Quellcode",
+    "otherStacks": "Auch in",
+    "poweredBy": "Analysen eingebettet aus Cluvio"
+  }
+}

@@ -1,0 +1,29 @@
+# Created once with `fly apps create`; deployed by .github/workflows/deploy-app.yml. Set by hand once:
+#   fly secrets set CLUVIO_EMBED_SECRET=… SESSION_SECRET="$(openssl rand -base64 32)"
+# The other Cluvio values come from the demo-rebuilt workflow, as the demo organization is rebuilt.
+app = "partner-hub-rails"
+primary_region = "iad"
+
+[build]
+
+[env]
+  CLUVIO_TOKEN_TTL = "300"
+
+[http_service]
+  internal_port = 4104
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/up"
+    timeout = "5s"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,82 @@
+name: Deploy one app
+
+# Deploys one app to its host, then runs the e2e suite against it. Called by `deploy.yml` (a push
+# to main) and `demo-rebuilt.yml` (Cluvio rebuilt a region's demo organization), which also passes
+# the Cluvio values to store with the host first. Without them, the host keeps the ones it has.
+#
+# Secrets, one set per app, so each token can deploy only its own app: VERCEL_ORG_ID and the app's
+# VERCEL_TOKEN_<APP> (scoped to its project) and VERCEL_PROJECT_ID_<APP> (Vercel), or the app's
+# FLY_API_TOKEN_<APP>, a deploy token (Fly.io). Variables: the app's <APP>_URL, and TOKEN_TTL.
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: The directory under apps/
+        required: true
+        type: string
+      host:
+        description: vercel or fly
+        required: true
+        type: string
+      env:
+        description: 'JSON: Cluvio values to store with the host before deploying'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: ${{ inputs.app }} → ${{ inputs.host }}
+    runs-on: ubuntu-latest
+    env:
+      APP: ${{ inputs.app }}
+      CLUVIO_ENV: ${{ inputs.env }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Vercel: build on the runner, upload the result. The project's Root Directory is apps/<app>.
+      - if: inputs.host == 'vercel'
+        name: Deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets[format('VERCEL_TOKEN_{0}', inputs.app)] }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets[format('VERCEL_PROJECT_ID_{0}', inputs.app)] }}
+        run: |
+          if [ -n "$CLUVIO_ENV" ]; then
+            jq -r 'to_entries[] | "\(.key)\t\(.value)"' <<<"$CLUVIO_ENV" | while IFS=$'\t' read -r name value; do
+              npx vercel env rm "$name" production --yes --token="$VERCEL_TOKEN" >/dev/null 2>&1 || true
+              printf '%s' "$value" | npx vercel env add "$name" production --token="$VERCEL_TOKEN"
+            done
+          fi
+          npx vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx vercel build --prod --token="$VERCEL_TOKEN"
+          npx vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # Fly.io: the remote builder builds the app's Dockerfile; staged secrets go live with the deploy.
+      - if: inputs.host == 'fly'
+        uses: superfly/flyctl-actions/setup-flyctl@1.6
+      - if: inputs.host == 'fly'
+        name: Deploy to Fly.io
+        working-directory: apps/${{ inputs.app }}
+        env:
+          FLY_API_TOKEN: ${{ secrets[format('FLY_API_TOKEN_{0}', inputs.app)] }}
+        run: |
+          if [ -n "$CLUVIO_ENV" ]; then
+            mapfile -t secrets < <(jq -r 'to_entries[] | "\(.key)=\(.value)"' <<<"$CLUVIO_ENV")
+            flyctl secrets set --stage "${secrets[@]}"
+          fi
+          flyctl deploy --remote-only
+
+      - uses: ./.github/actions/e2e
+        with:
+          base-url: ${{ vars[format('{0}_URL', inputs.app)] }}
+          token-ttl: ${{ vars.TOKEN_TTL }}

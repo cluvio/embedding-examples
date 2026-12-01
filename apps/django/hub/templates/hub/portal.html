@@ -1,0 +1,59 @@
+{% extends "hub/base.html" %}
+{% load static i18n hub %}
+
+{% block scripts %}
+  {{ page|json_script:"portal-config" }}
+  <script type="module" src="{% static 'hub/tabs.js' %}"></script>
+  <script type="module" src="{% static 'hub/portal.js' %}"></script>
+{% endblock %}
+
+{% block main %}
+  <main id="main" class="container">
+    <div class="portal-head">
+      <div class="portal-title">
+        {% include "hub/includes/avatar.html" with large=True %}
+        <div>
+          <h1>{% blocktranslate with name=partner.name %}Welcome back, {{ name }}{% endblocktranslate %}</h1>
+          <p>{% translate "What you spent, what you ordered and what is still open, updated every morning." %}</p>
+          <div class="portal-meta"><span class="chip">{{ partner.kind_label }}</span><span class="chip"><span class="flag">{{ partner.flag }}</span> {{ partner.city }}</span><span class="chip">{% icon "calendar" width="14" height="14" %}{% blocktranslate with date=partner.since|date:"YEAR_MONTH_FORMAT" %}Partner since {{ date }}{% endblocktranslate %}</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <fieldset class="control">
+          <legend>{% translate "Time range" %}</legend>
+          <div class="segmented">{% for value, label in timeranges %}<label><input type="radio" name="timerange" value="{{ value }}"{% if value == "previous_12_weeks" %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+          <template id="custom-timerange"><label class="segmented-custom"><input type="radio" name="timerange" value="custom" checked><span>{% translate "Custom" %}</span></label></template>
+        </fieldset>
+        <fieldset class="control">
+          <legend>{% translate "Group by" %}</legend>
+          <div class="segmented">{% for value, label in aggregations %}<label><input type="radio" name="aggregation" value="{{ value }}"{% if value == "week" %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+        </fieldset>
+      </div>
+    </div>
+
+    {% if partner.invoiced_centrally %}
+      <p class="notice" role="note">{% icon "receipt" %}<span>{% blocktranslate with name=partner.name %}{{ name }} is invoiced through its head office, so the signed token hides the invoice reports.{% endblocktranslate %}</span></p>
+    {% endif %}
+
+    {% if partner.chain %}
+      <p class="notice" role="note">{% icon "info" %}<span>{% blocktranslate with name=partner.name chain=partner.chain %}{{ name }} sees every {{ chain }} location: the signed token fixes the chain, not one partner.{% endblocktranslate %}</span></p>
+    {% endif %}
+
+    <div class="workspace">
+      <div class="embed-column">
+        <div class="dashboard-tabs" role="tablist" aria-label="{% translate "Dashboards" %}">
+          <button type="button" role="tab" aria-selected="true" aria-controls="dashboard" disabled>{% translate "Overview" %}</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="dashboard" disabled>{% translate "Deliveries" %}</button>
+          <template id="product-tab"><button type="button" role="tab" aria-selected="true" aria-controls="dashboard">{% translate "Product" %}<code></code></button></template>
+        </div>
+        <section id="dashboard" role="tabpanel" class="card embed-card" data-state="loading" aria-label="{% translate "Partner portal dashboard" %}" aria-busy="true">
+          <div class="embed-host"></div>
+          <div class="embed-skeleton" aria-hidden="false"><span></span><span></span><span></span><span></span><span></span><p>{% translate "Loading your dashboard…" %}</p></div>
+          <template id="embed-error"><div class="embed-error" role="alert">{% icon "alert" %}<p>{% translate "The dashboard could not be loaded." %}</p><code></code><button type="button" class="button">{% icon "refresh" %}{% translate "Try again" %}</button></div></template>
+        </section>
+      </div>
+
+      {% include "hub/includes/inspector.html" %}
+    </div>
+  </main>
+{% endblock %}

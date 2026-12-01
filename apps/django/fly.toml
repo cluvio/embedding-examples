@@ -1,0 +1,20 @@
+# Created once with `fly apps create`; deployed by .github/workflows/deploy-app.yml. Set by hand once:
+#   fly secrets set CLUVIO_EMBED_SECRET=… SESSION_SECRET="$(openssl rand -base64 32)"
+# The other Cluvio values come from the demo-rebuilt workflow, as the demo organization is rebuilt.
+app = "partner-hub-django"
+primary_region = "fra"
+
+[env]
+  DJANGO_ALLOWED_HOSTS = "django.embed-demo.cluvio.com,partner-hub-django.fly.dev"
+  CLUVIO_TOKEN_TTL = "300"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

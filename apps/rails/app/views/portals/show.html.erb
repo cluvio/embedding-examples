@@ -1,0 +1,104 @@
+<% turbo_exempts_page_from_cache %>
+<%= render "shared/topbar" %>
+<%= tag.main id: "main", class: "container", data: {
+      controller: "portal",
+      portal_inspector_outlet: ".inspector",
+      portal_dashboards_url_value: @embed_config[:dashboards_url],
+      portal_links_value: @embed_config[:links],
+      portal_locale_value: Locale::TAGS[I18n.locale],
+      portal_currency_value: current_partner.currency,
+      portal_title_value: t("hub.embed.title")
+    } do %>
+  <div class="portal-head">
+    <div class="portal-title">
+      <%= partner_avatar(current_partner, large: true) %>
+      <div>
+        <h1><%= t("hub.portal.greeting", name: current_partner.name) %></h1>
+        <p><%= t("hub.portal.lede") %></p>
+        <div class="portal-meta">
+          <span class="chip"><%= partner_kind(current_partner) %></span>
+          <span class="chip"><span class="flag"><%= current_partner.flag %></span> <%= current_partner.city %></span>
+          <span class="chip">
+            <%= icon(:calendar, width: 14, height: 14) %>
+            <%= t("hub.partner.since", date: l(current_partner.since, format: :month_and_year)) %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <fieldset class="control">
+        <legend><%= t("hub.controls.timerange") %></legend>
+        <div class="segmented" data-portal-target="timeranges">
+          <% %w[previous_4_weeks previous_12_weeks previous_6_months previous_12_months].each do |range| %>
+            <label><%= radio_button_tag "timerange", range, range == "previous_12_weeks", id: nil, data: { action: "portal#changeTimerange" } %><span><%= t("hub.controls.range.#{range}") %></span></label>
+          <% end %>
+          <template data-portal-target="customRange">
+            <label class="segmented-custom"><input type="radio" name="timerange" value="custom" checked readonly><span><%= t("hub.controls.range.custom") %></span></label>
+          </template>
+        </div>
+      </fieldset>
+      <fieldset class="control">
+        <legend><%= t("hub.controls.aggregation") %></legend>
+        <div class="segmented">
+          <% %w[day week month].each do |aggregation| %>
+            <label><%= radio_button_tag "aggregation", aggregation, aggregation == "week", id: nil, data: { action: "portal#changeAggregation" } %><span><%= t("hub.controls.by.#{aggregation}") %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <% if current_partner.invoiced_centrally? %>
+    <p class="notice" role="note">
+      <%= icon(:receipt) %>
+      <span><%= t("hub.notice.invoicedCentrally", name: current_partner.name) %></span>
+    </p>
+  <% end %>
+
+  <% if current_partner.head_office? %>
+    <p class="notice" role="note">
+      <%= icon(:info) %>
+      <span><%= t("hub.notice.headOffice", name: current_partner.name, chain: current_partner.chain) %></span>
+    </p>
+  <% end %>
+
+  <div class="workspace">
+    <div class="embed-column">
+      <div class="dashboard-tabs" role="tablist" aria-label="<%= t("hub.dashboards.label") %>">
+        <% { "portal" => "overview", "deliveries" => "deliveries" }.each do |dashboard, label| %>
+          <%= tag.button t("hub.dashboards.#{label}"), type: "button", role: "tab", disabled: true,
+                         aria: { selected: dashboard == "portal", controls: "dashboard" },
+                         data: { portal_target: "tab", portal_dashboard_param: dashboard, action: "portal#select" } %>
+        <% end %>
+        <template data-portal-target="productTab">
+          <button type="button" role="tab" aria-selected="true" aria-controls="dashboard"><%= t("hub.dashboards.product") %><code></code></button>
+        </template>
+      </div>
+      <section id="dashboard" role="tabpanel" class="card embed-card" data-state="loading" aria-label="<%= t("hub.embed.title") %>" aria-busy="true" data-portal-target="card">
+        <div class="embed-host" data-portal-target="host"></div>
+        <div class="embed-skeleton" aria-hidden="false" data-portal-target="skeleton">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <p data-portal-target="loading"><%= t("hub.embed.loading") %></p>
+        </div>
+        <template data-portal-target="error">
+          <div class="embed-error" role="alert">
+            <%= icon(:alert) %>
+            <p><%= t("hub.embed.error") %></p>
+            <code></code>
+            <button type="button" class="button" data-action="portal#retry">
+              <%= icon(:refresh) %>
+              <%= t("hub.embed.retry") %>
+            </button>
+          </div>
+        </template>
+      </section>
+    </div>
+
+    <%= render "portals/inspector" %>
+  </div>
+<% end %>

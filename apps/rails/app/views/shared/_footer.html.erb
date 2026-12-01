@@ -1,0 +1,15 @@
+<footer class="footer">
+  <div class="container">
+    <p>
+      <%= t("hub.footer.builtWith", framework: Stack.current.name) %>
+      <%= link_to t("hub.footer.source"), Stack.current.source_url %>
+    </p>
+    <nav aria-label="<%= t("hub.footer.otherStacks") %>" class="footer-stacks">
+      <span><%= t("hub.footer.otherStacks") %></span>
+      <% Stack.others.each do |stack| %>
+        <%= link_to stack.name, stack.url %>
+      <% end %>
+    </nav>
+    <%= link_to t("hub.footer.poweredBy"), "https://www.cluvio.com" %>
+  </div>
+</footer>

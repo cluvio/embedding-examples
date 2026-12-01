@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Partner Hub · Kettle & Beancounter",
+    "description": "Uitgaven, bestellingen en facturen van groothandelspartners, ingebed vanuit Cluvio."
+  },
+  "brand": {
+    "name": "Kettle & Beancounter",
+    "product": "Partner Hub"
+  },
+  "signin": {
+    "eyebrow": "Voor groothandelspartners",
+    "title": "Uw account, elke ochtend vers gebrand.",
+    "lede": "Uitgaven, bestellingen en facturen van elk café, kantoor en elke kruidenier die we beleveren, rechtstreeks uit de boeken van de branderij.",
+    "demo": "Een demo van Cluvio embedded analytics, gebouwd met {framework}.",
+    "choose": "Inloggen als partner",
+    "hint": "Geen wachtwoord, dit is een demo. De gekozen partner wordt bewaard in een sessie op de server, en de server bepaalt daarmee welke rijen het dashboard toont.",
+    "current": "Ingelogd",
+    "stats": {
+      "partners": "partners",
+      "countries": "landen",
+      "languages": "talen"
+    }
+  },
+  "kind": {
+    "cafe": "Café",
+    "office": "Kantoor",
+    "grocer": "Kruidenier",
+    "chain": "Hoofdkantoor"
+  },
+  "partner": {
+    "since": "Partner sinds {date}"
+  },
+  "portal": {
+    "greeting": "Welkom terug, {name}",
+    "lede": "Wat u heeft uitgegeven, besteld en nog moet betalen, elke ochtend bijgewerkt."
+  },
+  "controls": {
+    "timerange": "Periode",
+    "aggregation": "Groeperen per",
+    "range": {
+      "previous_4_weeks": "4 weken",
+      "previous_12_weeks": "12 weken",
+      "previous_6_months": "6 maanden",
+      "previous_12_months": "12 maanden",
+      "custom": "Aangepast"
+    },
+    "by": {
+      "day": "Dag",
+      "week": "Week",
+      "month": "Maand"
+    }
+  },
+  "notice": {
+    "invoicedCentrally": "{name} wordt gefactureerd via het hoofdkantoor, daarom verbergt het ondertekende token de factuurrapporten.",
+    "headOffice": "{name} ziet elke vestiging van {chain}: het ondertekende token legt de keten vast, niet één partner."
+  },
+  "dashboards": {
+    "label": "Dashboards",
+    "overview": "Overzicht",
+    "deliveries": "Leveringen",
+    "product": "Product"
+  },
+  "embed": {
+    "title": "Dashboard partnerportaal",
+    "loading": "Uw dashboard wordt geladen…",
+    "error": "Het dashboard kon niet worden geladen.",
+    "retry": "Opnieuw proberen"
+  },
+  "inspector": {
+    "title": "Onder de motorkap",
+    "lede": "Hoe deze pagina en haar server het dashboard inbedden.",
+    "show": "Laat zien wat er onder de motorkap gebeurt",
+    "tabs": {
+      "token": "Token",
+      "code": "Code",
+      "events": "Gebeurtenissen"
+    }
+  },
+  "token": {
+    "renewsIn": "Vernieuwd over",
+    "expires": "Verloopt",
+    "renewals": "Vernieuwingen",
+    "lifetime": "Geldigheid",
+    "payload": "Ondertekende inhoud",
+    "renewNow": "Nu vernieuwen",
+    "explain": "Ondertekend door de server van deze app voor de partner in uw sessie. Het secret bereikt de browser nooit.",
+    "minutes": "{n} min"
+  },
+  "code": {
+    "server": "Server: het token ondertekenen",
+    "serverHint": "Gelezen uit de eigen broncode van deze app, zodat het niet kan afwijken.",
+    "browser": "Browser: @cluvio/embed",
+    "browserHint": "De bibliotheek maakt het iframe, vernieuwt het token en geeft de berichten door."
+  },
+  "events": {
+    "empty": "Nog niets. Wijzig een instelling of wacht op een vernieuwing.",
+    "in": "van embed",
+    "out": "naar embed",
+    "token": "token",
+    "clear": "Wissen"
+  },
+  "nav": {
+    "switchPartner": "Partner wisselen",
+    "language": "Taal",
+    "theme": "Donkere modus",
+    "signOut": "Uitloggen",
+    "skip": "Naar de inhoud"
+  },
+  "footer": {
+    "builtWith": "Gebouwd met {framework} en @cluvio/embed.",
+    "source": "Broncode",
+    "otherStacks": "Ook in",
+    "poweredBy": "Analyses ingebed vanuit Cluvio"
+  }
+}

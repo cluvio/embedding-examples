@@ -1,0 +1,96 @@
+<% tabs = %w[token code events] %>
+<%= tag.details class: "card inspector", open: true, data: {
+      controller: "inspector",
+      inspector_locale_value: Locale::TAGS[I18n.locale],
+      inspector_labels_value: {
+        in: t("hub.events.in"), out: t("hub.events.out"), token: t("hub.events.token"), minutes: t("hub.token.minutes")
+      }
+    } do %>
+  <summary>
+    <div>
+      <h2><span class="live-dot" aria-hidden="true"></span><%= t("hub.inspector.title") %></h2>
+      <p><%= t("hub.inspector.lede") %></p>
+    </div>
+    <%= icon(:chevron_down, class: "chevron") %>
+  </summary>
+
+  <div class="tabs" role="tablist" aria-label="<%= t("hub.inspector.title") %>"
+       data-action="keydown.right->inspector#nextTab keydown.left->inspector#previousTab">
+    <% tabs.each do |tab| %>
+      <%= tag.button type: "button", role: "tab", id: "inspector-#{tab}-tab", "aria-controls": "inspector-#{tab}",
+                     "aria-selected": tab == tabs.first, tabindex: tab == tabs.first ? 0 : -1,
+                     data: { inspector_target: "tab", action: "inspector#select" } do %>
+        <%= t("hub.inspector.tabs.#{tab}") %>
+        <% if tab == "events" %><span class="tab-count" data-inspector-target="count">0</span><% end %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-token" aria-labelledby="inspector-token-tab" data-inspector-target="panel">
+    <p class="empty" data-inspector-target="tokenPending">…</p>
+    <template data-inspector-target="tokenDetails">
+      <div class="renewal">
+        <div class="ring" data-inspector-target="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-track" cx="50" cy="50" r="42" pathLength="100" />
+            <circle class="ring-value" cx="50" cy="50" r="42" pathLength="100" />
+          </svg>
+          <div class="ring-text" role="timer" aria-label="<%= t("hub.token.renewsIn") %>">
+            <strong data-inspector-target="countdown"></strong>
+            <small><%= t("hub.token.renewsIn") %></small>
+          </div>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt><%= t("hub.token.expires") %></dt>
+            <dd data-inspector-target="expires"></dd>
+          </div>
+          <div>
+            <dt><%= t("hub.token.renewals") %></dt>
+            <dd data-testid="renewals" data-inspector-target="renewals"></dd>
+          </div>
+          <div>
+            <dt><%= t("hub.token.lifetime") %></dt>
+            <dd data-inspector-target="lifetime"></dd>
+          </div>
+        </dl>
+        <button type="button" class="button button-small renew-button" data-action="portal#renew">
+          <%= icon(:refresh) %>
+          <%= t("hub.token.renewNow") %>
+        </button>
+      </div>
+
+      <p class="explain"><%= t("hub.token.explain") %></p>
+
+      <div>
+        <h3 class="section-title"><%= t("hub.token.payload") %> <small>HS256</small></h3>
+        <div class="code-block">
+          <pre class="json" data-testid="token-payload" data-inspector-target="payload"></pre>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-code" aria-labelledby="inspector-code-tab" hidden data-inspector-target="panel">
+    <div>
+      <h3 class="section-title"><%= t("hub.code.server") %></h3>
+      <p class="explain"><%= t("hub.code.serverHint") %></p>
+    </div>
+    <%= render "portals/source", source: @server_source, language: "rb" %>
+    <div>
+      <h3 class="section-title"><%= t("hub.code.browser") %></h3>
+      <p class="explain"><%= t("hub.code.browserHint") %></p>
+    </div>
+    <%= render "portals/source", source: @browser_source, language: "js" %>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="inspector-events" aria-labelledby="inspector-events-tab" hidden data-inspector-target="panel">
+    <div class="events-head">
+      <h3 class="section-title"><%= t("hub.inspector.tabs.events") %></h3>
+      <button type="button" class="button button-small button-ghost" disabled data-inspector-target="clear" data-action="inspector#clear">
+        <%= t("hub.events.clear") %>
+      </button>
+    </div>
+    <p class="empty" data-inspector-target="eventsEmpty"><%= t("hub.events.empty") %></p>
+  </div>
+<% end %>

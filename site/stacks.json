@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/cluvio/embedding-examples",
+  "stacks": [
+    {
+      "id": "nextjs",
+      "cluvioRegion": "eu",
+      "name": "Next.js",
+      "url": "https://nextjs.embed-demo.cluvio.com",
+      "host": "Vercel",
+      "region": "Frankfurt",
+      "summary": "App Router: a route handler signs, Server Actions sign in, React Server and Client Components render."
+    },
+    {
+      "id": "sveltekit",
+      "cluvioRegion": "us",
+      "name": "SvelteKit",
+      "url": "https://sveltekit.embed-demo.cluvio.com",
+      "host": "Vercel",
+      "region": "Virginia",
+      "summary": "A +server.ts endpoint signs, form actions sign in, Svelte 5 runes render."
+    },
+    {
+      "id": "django",
+      "cluvioRegion": "eu",
+      "name": "Django",
+      "url": "https://django.embed-demo.cluvio.com",
+      "host": "Fly.io",
+      "region": "Frankfurt",
+      "summary": "A view signs with PyJWT, signed-cookie sessions, templates and native ES modules."
+    },
+    {
+      "id": "rails",
+      "cluvioRegion": "us",
+      "name": "Rails",
+      "url": "https://rails.embed-demo.cluvio.com",
+      "host": "Fly.io",
+      "region": "Virginia",
+      "summary": "A controller signs with ruby-jwt, the encrypted cookie session, Hotwire with Stimulus."
+    }
+  ]
+}

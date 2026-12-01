@@ -1,0 +1,38 @@
+{% load i18n hub %}
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="{% if partner %}{% url 'portal' locale=LANGUAGE_CODE %}{% else %}{% url 'sign-in' locale=LANGUAGE_CODE %}{% endif %}">{% include "hub/icons/logo.svg" %}<span class="brand-name">{% translate "Kettle & Beancounter" %}</span><span class="brand-product">{% translate "Partner Hub" %}</span></a>
+    <div class="topbar-actions">
+      {% if partner %}
+        <details class="menu">
+          <summary class="menu-trigger" aria-label="{% translate "Switch partner" %}">{% include "hub/includes/avatar.html" %}<span class="menu-label">{{ partner.name }}</span>{% icon "chevronDown" class="chevron" %}</summary>
+          <div class="menu-panel">
+            <p class="menu-heading">{% translate "Switch partner" %}</p>
+            <form method="post" action="{% url 'session' locale=LANGUAGE_CODE %}">
+              {% csrf_token %}
+              {% for other in partners %}
+                <button class="menu-item" name="partner" value="{{ other.id }}" aria-current="{% if other == partner %}true{% else %}false{% endif %}">{% include "hub/includes/avatar.html" with partner=other %}<span class="menu-item-text">{{ other.name }}<small>{{ other.kind_label }} · {{ other.city }}</small></span></button>
+              {% endfor %}
+            </form>
+            <div class="menu-separator"></div>
+            <form method="post" action="{% url 'session-delete' locale=LANGUAGE_CODE %}">
+              {% csrf_token %}
+              <button class="menu-item">{% icon "logOut" width="18" height="18" %}{% translate "Sign out" %}</button>
+            </form>
+          </div>
+        </details>
+      {% endif %}
+      <details class="menu">
+        <summary class="menu-trigger menu-trigger-compact" aria-label="{% translate "Language" %}">{% icon "globe" %}{{ LANGUAGE_CODE }}{% icon "chevronDown" class="chevron" %}</summary>
+        <div class="menu-panel">
+          <p class="menu-heading">{% translate "Language" %}</p>
+          {% for language in languages %}
+            <a class="menu-item" href="{{ language.url }}" hreflang="{{ language.code }}" lang="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} aria-current="page"{% endif %}>{{ language.name }}</a>
+          {% endfor %}
+        </div>
+      </details>
+      <button type="button" class="button button-ghost button-icon" aria-pressed="false" aria-label="{% translate "Dark mode" %}" title="{% translate "Dark mode" %}" data-theme-toggle>{% icon "moon" %}</button>
+      <a class="button button-ghost button-icon" href="{% source_url %}" aria-label="{% translate "Source code" %}" title="{% translate "Source code" %}">{% icon "github" %}</a>
+    </div>
+  </div>
+</header>

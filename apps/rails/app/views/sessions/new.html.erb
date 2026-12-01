@@ -1,0 +1,57 @@
+<%= render "shared/topbar" %>
+<main id="main" class="container signin">
+  <section class="signin-hero">
+    <span class="eyebrow"><%= t("hub.signin.eyebrow") %></span>
+    <h1><%= t("hub.signin.title") %></h1>
+    <p><%= t("hub.signin.lede") %></p>
+    <p class="demo-note">
+      <span class="stack-badge"><%= render "shared/rails_mark" %></span>
+      <%= t("hub.signin.demo", framework: Stack.current.name) %>
+    </p>
+    <dl class="hero-stats">
+      <div>
+        <dt><%= t("hub.signin.stats.partners") %></dt>
+        <dd><%= @partners.size %></dd>
+      </div>
+      <div>
+        <dt><%= t("hub.signin.stats.countries") %></dt>
+        <dd><%= @partners.map(&:country).uniq.size %></dd>
+      </div>
+      <div>
+        <dt><%= t("hub.signin.stats.languages") %></dt>
+        <dd><%= I18n.available_locales.size %></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="signin-main" aria-labelledby="choose-partner">
+    <h2 id="choose-partner"><%= t("hub.signin.choose") %></h2>
+    <p class="hint">
+      <%= icon(:info) %>
+      <span><%= t("hub.signin.hint") %></span>
+    </p>
+    <%= form_with url: session_path do %>
+      <ul class="partner-list">
+        <% @partners.each do |partner| %>
+          <li>
+            <%= button_tag class: "partner-card", name: "partner", value: partner.id, "aria-current": partner == current_partner do %>
+              <%= partner_avatar(partner, large: true) %>
+              <span>
+                <span class="partner-name"><%= partner.name %></span>
+                <%= render "partners/meta", partner: %>
+              </span>
+              <span class="partner-side">
+                <% if partner == current_partner %>
+                  <span class="badge-current"><%= t("hub.signin.current") %></span>
+                <% else %>
+                  <span class="chip" lang="<%= partner.locale %>"><%= Locale::NAMES[partner.locale.to_sym] %></span>
+                <% end %>
+                <%= icon(:arrow_right, class: "partner-go") %>
+              </span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+</main>

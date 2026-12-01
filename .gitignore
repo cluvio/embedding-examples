@@ -1,0 +1,35 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Next.js
+.next/
+next-env.d.ts
+.vercel/
+
+# SvelteKit
+.svelte-kit/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+staticfiles/
+
+# Rails
+/apps/rails/log/*
+/apps/rails/tmp/*
+/apps/rails/storage/*
+!/apps/rails/log/.keep
+!/apps/rails/tmp/.keep
+/apps/rails/public/assets
+
+# Playwright
+/e2e/test-results/
+/e2e/playwright-report/
+/e2e/.auth/
+tsconfig.tsbuildinfo

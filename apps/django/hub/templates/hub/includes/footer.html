@@ -1,0 +1,13 @@
+{% load i18n %}
+<footer class="footer">
+  <div class="container">
+    <p>{% blocktranslate %}Built with {{ framework }} and @cluvio/embed.{% endblocktranslate %} <a href="{{ source }}">{% translate "Source code" %}</a></p>
+    <nav aria-label="{% translate "Also in" %}" class="footer-stacks">
+      <span>{% translate "Also in" %}</span>
+      {% for stack in others %}
+        <a href="{{ stack.url }}">{{ stack.name }}</a>
+      {% endfor %}
+    </nav>
+    <a href="https://www.cluvio.com">{% translate "Analytics embedded from Cluvio" %}</a>
+  </div>
+</footer>
