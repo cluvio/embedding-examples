@@ -5,6 +5,8 @@ from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 
+from .highlight import Token, highlight
+
 SECRET = "test-embed-secret-that-is-long-enough-for-hs256"
 
 
@@ -169,8 +171,67 @@ class PortalTests(SimpleTestCase):
         self.assertContains(response, 'id="dashboard" role="tabpanel"')
         self.assertNotContains(response, "sees every Juniper")
 
+    def test_shows_its_signing_code_coloured(self):
+        response = self.portal(10089)
+        self.assertContains(
+            response,
+            '<span class="c-keyword">def</span> <span class="c-function">sign_embed_token</span>',
+        )
+        self.assertContains(response, '<span class="c-function">mount</span>')
+
     def test_says_a_head_office_sees_its_chain(self):
         self.assertContains(self.portal(20000), "sees every Juniper &amp; Rye location")
+
+
+class HighlightTests(SimpleTestCase):
+    def kinds(self, code: str, language: str) -> list[tuple[str, str]]:
+        return [
+            (token.text, token.kind)
+            for line in highlight(code, language)
+            for token in line
+            if token.kind
+        ]
+
+    def test_colours_python(self):
+        code = '@never_cache\ndef sign(partner):  # the partner\n    return f"{partner.id}" if True else 300\n'
+        self.assertEqual(
+            self.kinds(code, "py"),
+            [
+                ("@never_cache", "function"),
+                ("def", "keyword"),
+                ("sign", "function"),
+                ("# the partner", "comment"),
+                ("return", "keyword"),
+                ('f"{partner.id}"', "string"),
+                ("if", "keyword"),
+                ("True", "literal"),
+                ("else", "keyword"),
+                ("300", "number"),
+            ],
+        )
+
+    def test_colours_javascript(self):
+        code = "const embed = await mount({ title: 'Hub', autoHeight: true }) // the iframe"
+        self.assertEqual(
+            self.kinds(code, "js"),
+            [
+                ("const", "keyword"),
+                ("await", "keyword"),
+                ("mount", "function"),
+                ("'Hub'", "string"),
+                ("true", "literal"),
+                ("// the iframe", "comment"),
+            ],
+        )
+
+    def test_keeps_every_character_and_line(self):
+        code = '"""A docstring\nover two lines."""\nx = 1\n\ny = "a # not a comment"'
+        lines = highlight(code, "py")
+        self.assertEqual("\n".join("".join(token.text for token in line) for line in lines), code)
+        self.assertEqual(lines[0], [Token('"""A docstring', "string")])
+        self.assertEqual(
+            [token for token in lines[4] if token.kind], [Token('"a # not a comment"', "string")]
+        )
 
 
 class SessionTests(SimpleTestCase):

@@ -112,7 +112,9 @@ export function Inspector({
                   {t(`events.${entry.direction}`)}
                 </span>
                 <strong>{entry.name}</strong>
-                {entry.detail !== undefined && <code>{typeof entry.detail === 'string' ? entry.detail : JSON.stringify(entry.detail)}</code>}
+                {entry.detail !== undefined && (
+                  <code>{typeof entry.detail === 'string' ? entry.detail : <JsonValue text={JSON.stringify(entry.detail)} />}</code>
+                )}
               </li>
             ))}
           </ol>
@@ -255,9 +257,17 @@ function CodeBlock({ source, language }: { source: SourceExcerpt; language: stri
       </div>
       <pre className="code" style={{ '--first-line': source.firstLine - 1 } as React.CSSProperties}>
         <code>
-          {source.code.split('\n').map((line, index) => (
+          {source.lines.map((line, index) => (
             <span key={index} className="line">
-              {line}
+              {line.map((token, at) =>
+                token.kind ? (
+                  <span key={at} className={`c-${token.kind}`}>
+                    {token.text}
+                  </span>
+                ) : (
+                  token.text
+                ),
+              )}
             </span>
           ))}
         </code>

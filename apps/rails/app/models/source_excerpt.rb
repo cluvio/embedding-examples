@@ -11,4 +11,7 @@ class SourceExcerpt < Data.define(:file, :first_line, :code)
     indent = region.reject(&:blank?).map { it[/\A */].size }.min.to_i
     new(file:, first_line: first + 2, code: region.map { it[indent..] || "" }.join("\n"))
   end
+
+  # The excerpt's lines, coloured, as Ruby or JavaScript by the file's extension.
+  def lines = Highlighter.lines(code, file.end_with?(".rb") ? :rb : :js)
 end

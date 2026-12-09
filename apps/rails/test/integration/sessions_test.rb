@@ -52,6 +52,15 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_select ".notice", 0
   end
 
+  test "the inspector shows the code that signs and mounts, coloured" do
+    sign_in_as 10132
+    get "/de/portal"
+
+    assert_select "#inspector-code .line .c-keyword", "def"
+    assert_select "#inspector-code .line .c-function", "sign_embed_token"
+    assert_select "#inspector-code .line .c-function", "mount"
+  end
+
   test "a head office is told it sees every location of its chain" do
     sign_in_as 20000
     follow_redirect!

@@ -1606,6 +1606,33 @@ main {
   color: var(--code-literal);
 }
 
+/* the Code tab's excerpts */
+
+.c-comment {
+  color: var(--code-muted);
+  font-style: italic;
+}
+
+.c-string {
+  color: var(--code-string);
+}
+
+.c-number {
+  color: var(--code-number);
+}
+
+.c-literal {
+  color: var(--code-literal);
+}
+
+.c-keyword {
+  color: var(--code-keyword);
+}
+
+.c-function {
+  color: var(--code-function);
+}
+
 .j-line {
   display: block;
 }
@@ -1656,7 +1683,14 @@ main {
     font-weight: 600;
   }
 
+  /* A payload, coloured like the token's JSON. The cards are light in light mode, where the code
+     colours, made for the dark code blocks, are too pale. */
   & code {
+    --code-key: light-dark(#3b4fc4, #9fb1ff);
+    --code-string: light-dark(#1d7a42, #a3e2b8);
+    --code-number: light-dark(#a35400, #ffc27a);
+    --code-literal: light-dark(#8b30b8, #e2a8ff);
+
     grid-column: 1 / -1;
     display: block;
     color: var(--text-muted);

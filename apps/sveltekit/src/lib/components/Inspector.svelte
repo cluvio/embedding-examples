@@ -56,10 +56,33 @@
     return () => clearInterval(timer);
   });
 
+  interface JsonPart {
+    text: string;
+    class?: string;
+  }
+
   interface JsonLine {
     /** A partner-specific claim. */
     marked: boolean;
-    parts: { text: string; class?: string }[];
+    parts: JsonPart[];
+  }
+
+  /** JSON text, coloured: keys, strings, numbers and literals. */
+  function jsonParts(text: string): JsonPart[] {
+    const parts: JsonPart[] = [];
+    let last = 0;
+    for (const match of text.matchAll(JSON_TOKEN)) {
+      const [whole, string, colon, number] = match;
+      parts.push({ text: text.slice(last, match.index) });
+      parts.push({
+        text: string ?? whole,
+        class: string ? (colon ? 'j-key' : 'j-string') : number ? 'j-number' : 'j-literal',
+      });
+      parts.push({ text: colon ?? '' });
+      last = match.index + whole.length;
+    }
+    parts.push({ text: text.slice(last) });
+    return parts;
   }
 
   /** The claims as pretty-printed JSON lines, coloured, with the partner-specific ones marked. */
@@ -67,19 +90,13 @@
     const entries = Object.entries(claims);
     const lines = entries.map(([key, value], index): JsonLine => {
       const text = JSON.stringify(value, null, 2).replace(/\n/g, '\n  ');
-      const parts: JsonLine['parts'] = [{ text: '  ' }, { text: `"${key}"`, class: 'j-key' }, { text: ': ' }];
-      let last = 0;
-      for (const match of text.matchAll(JSON_TOKEN)) {
-        const [whole, string, colon, number] = match;
-        parts.push({ text: text.slice(last, match.index) });
-        parts.push({
-          text: string ?? whole,
-          class: string ? (colon ? 'j-key' : 'j-string') : number ? 'j-number' : 'j-literal',
-        });
-        parts.push({ text: colon ?? '' });
-        last = match.index + whole.length;
-      }
-      parts.push({ text: text.slice(last) + (index < entries.length - 1 ? ',' : '') });
+      const parts: JsonPart[] = [
+        { text: '  ' },
+        { text: `"${key}"`, class: 'j-key' },
+        { text: ': ' },
+        ...jsonParts(text),
+        { text: index < entries.length - 1 ? ',' : '' },
+      ];
       return { marked: MARKED_CLAIMS.has(key), parts };
     });
     return [{ marked: false, parts: [{ text: '{' }] }, ...lines, { marked: false, parts: [{ text: '}' }] }];
@@ -99,7 +116,10 @@
       <span class="code-lang">{language}</span>
     </div>
     <pre class="code" style:--first-line={source.firstLine - 1}><code
-        >{#each source.code.split('\n') as line, index (index)}<span class="line">{line}</span>{/each}</code
+        >{#each source.lines as line, index (index)}<span class="line"
+            >{#each line as token, at (at)}{#if token.kind}<span class="c-{token.kind}">{token.text}</span
+                >{:else}{token.text}{/if}{/each}</span
+          >{/each}</code
       ></pre>
   </div>
 {/snippet}
@@ -220,7 +240,11 @@
             <span class="direction" data-direction={entry.direction}>{i18n.t(`events.${entry.direction}`)}</span>
             <strong>{entry.name}</strong>
             {#if entry.detail !== undefined}
-              <code>{typeof entry.detail === 'string' ? entry.detail : JSON.stringify(entry.detail)}</code>
+              <code
+                >{#if typeof entry.detail === 'string'}{entry.detail}{:else}{#each jsonParts(JSON.stringify(entry.detail)) as part, at (at)}{#if part.class}<span
+                        class={part.class}>{part.text}</span
+                      >{:else}{part.text}{/if}{/each}{/if}</code
+              >
             {/if}
           </li>
         {/each}

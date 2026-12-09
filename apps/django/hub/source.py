@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 from django.conf import settings
 
+from .highlight import Token, highlight
+
 
 @dataclass(frozen=True, slots=True)
 class SourceExcerpt:
@@ -11,8 +13,9 @@ class SourceExcerpt:
     code: str
 
     @property
-    def lines(self) -> list[str]:
-        return self.code.split("\n")
+    def lines(self) -> list[list[Token]]:
+        """The excerpt's lines, coloured, as Python or JavaScript by the file's extension."""
+        return highlight(self.code, "py" if self.file.endswith(".py") else "js")
 
 
 def read_region(file: str, start: str, end: str) -> SourceExcerpt:
