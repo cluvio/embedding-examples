@@ -1123,8 +1123,10 @@ main {
 
 /* ---------------------------------------------------------------- embed */
 
+/* Its grid row is shared with the inspector, so it would otherwise stretch to the inspector's height. */
 .embed-card {
   position: relative;
+  align-self: start;
   min-height: 620px;
   overflow: hidden;
 
