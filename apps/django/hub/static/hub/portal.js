@@ -328,7 +328,7 @@ function showEvents() {
       label.dataset.direction = direction;
       const entry = element('li', 'event', time, label, element('strong', '', name));
       if (detail !== undefined) {
-        entry.append(element('code', '', typeof detail === 'string' ? detail : JSON.stringify(detail)));
+        entry.append(element('code', '', ...(typeof detail === 'string' ? [detail] : jsonValue(JSON.stringify(detail)))));
       }
       return entry;
     }),

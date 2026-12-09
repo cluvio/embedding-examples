@@ -129,11 +129,15 @@ The page has:
      highlighted). It updates on every renewal.
    - **Code**: the server code that signed the token, **read from the app's own source** (the
      signing function and the endpoint, 20–30 lines, with file path and line numbers), and the few
-     lines of `@cluvio/embed` the page uses, read the same way.
+     lines of `@cluvio/embed` the page uses, read the same way. Both are syntax-coloured by the
+     app's server as it reads them: comments, strings, numbers, keywords, literals and the names of
+     functions called or defined, in the classes `c-comment`, `c-string`, `c-number`, `c-keyword`,
+     `c-literal` and `c-function`.
    - **Events**: a live log of what crossed the iframe boundary, newest first, at most 50 entries:
      events from the embed (`embedSize`, `parametersChanged`, `parametersReverted`,
      `secretExpired`), actions sent to it (`changeParameters`, `updateSharingSecret`,
-     `updateSettings`), and renewals.
+     `updateSettings`), and renewals. Each entry shows its payload as JSON, coloured like the
+     token's.
 
 Host controls ↔ embed:
 - Changing a host control sends `changeParameters` with `timerange` and `aggregation`.

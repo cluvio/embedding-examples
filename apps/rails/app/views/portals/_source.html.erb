@@ -3,5 +3,5 @@
     <span><%= source.file %>:<%= source.first_line %></span>
     <span class="code-lang"><%= language %></span>
   </div>
-  <pre class="code" style="--first-line: <%= source.first_line - 1 %>;"><code><%= safe_join(source.code.lines(chomp: true).map { tag.span(it, class: "line") }) %></code></pre>
+  <pre class="code" style="--first-line: <%= source.first_line - 1 %>;"><code><%= safe_join(source.lines.map { |line| tag.span(safe_join(line.map { |token| token.kind ? tag.span(token.text, class: "c-#{token.kind}") : token.text }), class: "line") }) %></code></pre>
 </div>

@@ -1,12 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { highlight, type Token } from './highlight';
 
 export interface SourceExcerpt {
   /** Relative to the app's root. */
   file: string;
   /** The excerpt's first line number in the file. */
   firstLine: number;
-  code: string;
+  /** The excerpt's lines, coloured. */
+  lines: Token[][];
 }
 
 /**
@@ -22,5 +24,5 @@ export async function readRegion(file: string, name: string): Promise<SourceExce
 
   const region = lines.slice(start + 1, end);
   const indent = Math.min(...region.filter((line) => line.trim()).map((line) => line.search(/\S/)));
-  return { file, firstLine: start + 2, code: region.map((line) => line.slice(indent)).join('\n') };
+  return { file, firstLine: start + 2, lines: highlight(region.map((line) => line.slice(indent)).join('\n')) };
 }

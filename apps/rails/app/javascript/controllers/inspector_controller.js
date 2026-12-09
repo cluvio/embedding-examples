@@ -95,8 +95,10 @@ export default class extends Controller {
     const entry = Object.assign(document.createElement("li"), { className: "event" })
     entry.append(time, label, Object.assign(document.createElement("strong"), { textContent: name }))
     if (detail !== undefined) {
-      const text = typeof detail === "string" ? detail : JSON.stringify(detail)
-      entry.append(Object.assign(document.createElement("code"), { textContent: text }))
+      const code = document.createElement("code")
+      const span = (className, text) => Object.assign(document.createElement("span"), { className, textContent: text })
+      code.append(...(typeof detail === "string" ? [detail] : highlightJson(JSON.stringify(detail), span)))
+      entry.append(code)
     }
     this.events.prepend(entry)
     while (this.events.children.length > MAX_EVENTS) this.events.lastElementChild.remove()
